@@ -1,5 +1,3 @@
-# Creating Tests
-
 ## Simple config
 
 By default the `lsp.create_test` function will create a test class which simply contains the package and a the class declaration.
