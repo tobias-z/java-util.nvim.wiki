@@ -6,23 +6,21 @@ This can be configured using the `test.class_snippets` table.
 
 ```lua
 require("java_util").setup({
-  lsp = {
-    test = {
-      use_defaults = false, -- Setting this to false will make sure you don't get the default class snippet.
-      class_snippets = {
-        ["You snippet name"] = function(info)
-          return string.format(
-            [[
+  test = {
+    use_defaults = false, -- Setting this to false will make sure you don't get the default class snippet.
+    class_snippets = {
+      ["You snippet name"] = function(info)
+        return string.format(
+          [[
 package %s;
 
 public class %s {
     // Whatever you want in here
 }]],
-            info.package,
-            info.classname
-          )
-        end,
-      },
+          info.package,
+          info.classname
+        )
+      end,
     },
   },
 ```
