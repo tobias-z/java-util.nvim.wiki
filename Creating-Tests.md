@@ -2,7 +2,7 @@
 
 By default the `lsp.create_test` function will create a test class which simply contains the package and a the class declaration.
 
-This can be configured using the `lsp.test.class_snippets` table.
+This can be configured using the `test.class_snippets` table.
 
 ```lua
 require("java_util").setup({
@@ -67,7 +67,7 @@ public class %s {
 
 ## Functions After Snippet Insertion
 
-We expose an `lsp.test.after_snippet` function which you can setup to do whatever. This could things like notifying some event, or runnig functions based on what is generated.
+We expose an `test.after_snippet` function which you can setup to do whatever. This could things like notifying some event, or runnig functions based on what is generated.
 
 ### Example Organize Imports
 
