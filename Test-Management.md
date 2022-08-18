@@ -101,7 +101,7 @@ end
 
 require("java_util").setup({
   -- ...
-  after_snippet = function(info)
+  after_snippet = function(opts)
     require("jdtls").organize_imports()
     if opts.is_luasnip then
       vim.defer_fn(function()
@@ -115,5 +115,30 @@ require("java_util").setup({
     end
   end
   -- ...
+})
+```
+
+## Going to Tests
+
+By default the `lsp.goto_test` will either go to a a test or the implementation of the test you are currently in.
+
+The function optionally takes in a some options which allows you to configure how you want it to work.
+
+### Create Test if None are Found
+
+```lua
+require("java_util.lsp").goto_test({
+  on_no_results = function (opts)
+    require("java_util.lsp").create_test()
+    -- or require("java_util.lsp").create_test({ testname = string.format("%sTest", opts.current_class) }) if you don't want a popup to choose a name
+  end
+})
+```
+
+### Find All Tests
+
+```lua
+require("java_util.lsp").goto_test({
+  current_class = ""
 })
 ```
